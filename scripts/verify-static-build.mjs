@@ -5,6 +5,9 @@ const OUT_DIR = join(process.cwd(), 'out');
 
 const EXPECTED_ROUTES = [
   '/',
+  '/v1/',
+  '/v2/',
+  '/v3/',
   '/about-us/',
   '/approach/',
   '/therapy/',
@@ -141,9 +144,18 @@ for (const file of htmlFiles) {
 // 5. Key factual checks
 const homeHtml = readFileSync(join(OUT_DIR, 'index.html'), 'utf8');
 assert(homeHtml.toLowerCase().includes('noindex'), 'out/index.html missing noindex robots meta.');
-assert(/fetchpriority="high"/i.test(homeHtml), 'out/index.html missing fetchpriority="high" on hero portrait.');
-assert(homeHtml.includes('width="480"') && homeHtml.includes('height="640"'), 'out/index.html missing explicit portrait dimensions.');
-assert(homeHtml.includes('$180'), 'out/index.html missing $180 individual fee.');
+for (const v of ['/v1/', '/v2/', '/v3/']) {
+  assert(homeHtml.includes(`href="${v}"`), `out/index.html missing style chooser link to ${v}`);
+}
+
+for (const v of ['v1', 'v2', 'v3']) {
+  const vHtml = readFileSync(join(OUT_DIR, `${v}/index.html`), 'utf8');
+  assert(/fetchpriority="high"/i.test(vHtml), `out/${v}/index.html missing fetchpriority="high" on hero portrait.`);
+  assert(vHtml.includes('width="480"') && vHtml.includes('height="640"'), `out/${v}/index.html missing explicit portrait dimensions.`);
+  for (const required of ['$180', '0423 390 134', 'Wheelers Hill', 'Sinhala']) {
+    assert(vHtml.includes(required), `out/${v}/index.html missing required content "${required}".`);
+  }
+}
 
 const aboutHtml = readFileSync(join(OUT_DIR, 'about-us/index.html'), 'utf8');
 assert(aboutHtml.includes('MPhil in Sociology'), 'out/about-us/index.html missing corrected "MPhil in Sociology".');

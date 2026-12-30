@@ -95,6 +95,7 @@ export function SiteHeader() {
         <div className="container header-utility-inner">
           <p>Wheelers Hill &amp; online across Australia · English &amp; Sinhala</p>
           <div className="header-utility-links">
+            <Link href="/">Compare 3 styles</Link>
             <a href={SITE.phoneHref}>Call {SITE.phoneDisplay}</a>
             <Link href="/approach/">Approach</Link>
             <Link href="/location/">Clinic location</Link>

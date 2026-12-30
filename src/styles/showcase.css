@@ -1,0 +1,394 @@
+/*
+  System: Showcase Style Chooser (claude-design Design Direction Selector)
+  Purpose: Let Dr Bandara Bandaranayake compare V1, V2 and V3 side-by-side before choosing
+*/
+
+.chooser-root {
+  background-color: #f6f3ed;
+  color: #1c2224;
+  font-family: var(--font-source), var(--font-sans);
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chooser-root :focus-visible {
+  outline: 3px solid #8b410c;
+  outline-offset: 3px;
+}
+
+.chooser-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+.chooser-header {
+  padding-block: 1.75rem 1.25rem;
+  border-block-end: 1px solid #d7d0c4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.chooser-brand {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #104d4b;
+}
+
+.chooser-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555a5b;
+}
+
+.chooser-intro {
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.chooser-intro h1 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #182022;
+  margin: 0 0 0.85rem;
+  max-width: 22ch;
+}
+
+.chooser-intro p {
+  font-size: 1.15rem;
+  color: #464c4d;
+  max-width: 64ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* 3-column Direction Grid */
+.chooser-grid {
+  display: grid;
+  gap: 1.75rem;
+  padding-block-end: 3rem;
+}
+
+@media (min-width: 960px) {
+  .chooser-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+.direction-card {
+  background-color: #ffffff;
+  border: 1px solid #d5cec2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Live rendered miniature style specimens */
+.specimen {
+  block-size: 215px;
+  padding: 1.25rem;
+  border-block-end: 1px solid #d5cec2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.specimen:hover {
+  filter: brightness(0.985);
+}
+
+/* Specimen V1 — Quiet Sanctuary */
+.specimen-v1 {
+  background-color: #fbfaf6;
+  color: #3a3530;
+  font-family: var(--font-garamond), Georgia, serif;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.specimen-v1-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background-color: #1d4b45;
+}
+
+.specimen-v1-h {
+  font-size: 1.55rem;
+  font-style: italic;
+  line-height: 1.18;
+  color: #3a3530;
+}
+
+.specimen-v1-sub {
+  font-family: var(--font-source), var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #665e55;
+}
+
+.specimen-v1-btn {
+  margin-block-start: 0.35rem;
+  background-color: #1d4b45;
+  color: #fbfaf6;
+  font-family: var(--font-source), var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+}
+
+/* Specimen V2 — Swiss Clinical Editorial */
+.specimen-v2 {
+  background-color: #f4f0ea;
+  color: #111415;
+  font-family: var(--font-jakarta), var(--font-sans);
+}
+
+.specimen-v2-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #524d46;
+  border-block-end: 1px solid #111415;
+  padding-block-end: 0.4rem;
+}
+
+.specimen-v2-h {
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.specimen-v2-h em {
+  font-style: normal;
+  color: #104d4b;
+}
+
+.specimen-v2-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block-start: 1px solid rgba(17, 20, 21, 0.28);
+  padding-block-start: 0.5rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.65rem;
+  color: #104d4b;
+}
+
+/* Specimen V3 — Warm Editorial Magazine */
+.specimen-v3 {
+  padding: 0;
+  background-color: #f5efe4;
+  color: #182022;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+}
+
+.specimen-v3-left {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.specimen-v3-mast {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 900;
+  border-block-end: 2px solid #182022;
+  padding-block-end: 0.35rem;
+}
+
+.specimen-v3-mast span {
+  color: #a54222;
+}
+
+.specimen-v3-h {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.02;
+}
+
+.specimen-v3-h em {
+  font-style: italic;
+  color: #104d4b;
+}
+
+.specimen-v3-kicker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a54222;
+}
+
+.specimen-v3-right {
+  background-color: #104d4b;
+  color: #faf6ee;
+  border-inline-start: 2px solid #182022;
+  padding: 1.1rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.specimen-v3-fee {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #ecc878;
+  line-height: 1;
+}
+
+.specimen-v3-note {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #dce7e2;
+  line-height: 1.5;
+}
+
+/* Card body */
+.direction-body {
+  padding: 1.4rem 1.4rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.55rem;
+}
+
+.direction-kicker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #104d4b;
+  margin: 0;
+}
+
+.direction-body h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #182022;
+  margin: 0;
+  line-height: 1.18;
+}
+
+.direction-ref {
+  font-size: 0.88rem;
+  color: #5a6061;
+  margin: 0;
+}
+
+.direction-keywords {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #464c4d;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.direction-pitch {
+  font-size: 0.98rem;
+  color: #2f3536;
+  line-height: 1.52;
+  margin: 0 0 1rem;
+  flex: 1 1 auto;
+}
+
+.direction-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding: 0.65rem 1.2rem;
+  background-color: #104d4b;
+  color: #ffffff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.direction-cta:hover {
+  background-color: #0b3836;
+  color: #ffffff;
+}
+
+/* Shared Clinical Pages directory */
+.chooser-shared {
+  border-block-start: 1px solid #d5cec2;
+  padding-block: 2.25rem 3.5rem;
+  margin-block-start: auto;
+}
+
+.chooser-shared h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.35rem;
+  color: #182022;
+  margin: 0 0 0.4rem;
+}
+
+.chooser-shared p {
+  font-size: 0.96rem;
+  color: #4a5051;
+  margin: 0 0 1.25rem;
+  max-width: 65ch;
+}
+
+.chooser-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  max-width: none;
+}
+
+.chooser-links li {
+  margin: 0;
+}
+
+.chooser-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 40px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: #104d4b;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+
+.chooser-links a:hover {
+  color: #8b410c;
+}

@@ -1,11 +1,60 @@
 import type { Metadata } from 'next';
-import { DraftBanner } from '@/components/DraftBanner';
+import {
+  EB_Garamond,
+  IBM_Plex_Mono,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Source_Sans_3,
+} from 'next/font/google';
 import { JsonLd } from '@/components/JsonLd';
-import { SiteFooter } from '@/components/SiteFooter';
-import { SiteHeader } from '@/components/SiteHeader';
-import { IS_INDEXABLE, SHOW_DRAFT_BANNER, SITE, SITE_URL } from '@/data/site';
+import { IS_INDEXABLE, SITE, SITE_URL } from '@/data/site';
 import { organizationSchema, personSchema } from '@/lib/schema';
 import './globals.css';
+
+const ebGaramond = EB_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-garamond',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '900'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
+const sourceSans3 = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-source',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const fontVars = [
+  ebGaramond.variable,
+  plusJakartaSans.variable,
+  playfairDisplay.variable,
+  sourceSans3.variable,
+  ibmPlexMono.variable,
+].join(' ');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,16 +80,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" className={fontVars}>
       <body>
         <JsonLd data={organizationSchema()} />
         <JsonLd data={personSchema()} />
-        <div className="page-shell">
-          {SHOW_DRAFT_BANNER ? <DraftBanner /> : null}
-          <SiteHeader />
-          <main id="main-content">{children}</main>
-          <SiteFooter />
-        </div>
+        {children}
       </body>
     </html>
   );
